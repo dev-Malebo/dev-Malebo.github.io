@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Malebo Mahlatsi — Front-End Developer</title>
+  <meta name="description" content="Self-taught front-end developer and creator of FindMyRes. Based in Johannesburg, studying at North-West University. Open to remote front-end internships.">
+  <meta name="author" content="Malebo Mahlatsi">
+  <meta name="theme-color" content="#f4f1eb">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="Malebo Mahlatsi — Front-End Developer">
+  <meta property="og:description" content="Front-end developer and creator of FindMyRes. Building thoughtful, usable websites. Open to remote internships.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_ZA">
+  <meta property="og:site_name" content="Malebo Mahlatsi">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Malebo Mahlatsi — Front-End Developer">
+  <meta name="twitter:description" content="Front-end developer and creator of FindMyRes. Open to remote internships.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,640&family=Outfit:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f1eb;
+    }
+
+    .folio {
+      --bg: #f4f1eb;
+      --paper: #fbf9f6;
+      --ink: #1a1916;
+      --muted: #4e4a44;
+      --line: #e2dcd2;
+      --line-strong: #cfc7bb;
+      --green: #1a4734;
+      --green-ink: #123528;
+      --field: #fffefb;
+      --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+      --sans: "Outfit", "Avenir Next", system-ui, sans-serif;
+      --radius: 16px;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .folio *,
+    .folio *::before,
+    .folio *::after {
+      box-sizing: border-box;
+    }
+
+    .folio ::selection {
+      background: #d7e7dc;
+      color: var(--ink);
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: fixed;
+      left: 1rem;
+      top: -4rem;
+      z-index: 80;
+      padding: 0.7rem 1rem;
+      background: var(--green);
+      color: #f6f3ec;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .skip:focus {
+      top: 0.8rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      min-height: 4.5rem;
+    }
+
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 560;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .wordmark span {
+      color: var(--green);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      margin-left: auto;
+    }
+
+    .desktop-nav a,
+    .socials a,
+    .footer-inner a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .desktop-nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .desktop-nav a:hover,
+    .socials a:hover,
+    .footer-inner a:hover,
+    .contact-value:hover {
+      color: var(--green);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .btn-solid {
+      background: var(--green);
+      border-color: var(--green);
+      color: #f6f3ec;
+    }
+
+    .btn-solid:hover {
+      background: var(--green-ink);
+      border-color: var(--green-ink);
+      color: #f6f3ec;
+    }
+
+    .btn-line {
+      border-color: var(--line-strong);
+      background: transparent;
+    }
+
+    .btn-line:hover,
+    .copy-btn.is-copied {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .btn-talk {
+      margin-left: 0.25rem;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .nav-toggle {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      list-style: none;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .nav-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .burger,
+    .burger::before,
+    .burger::after {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: currentColor;
+      position: relative;
+      border-radius: 1px;
+    }
+
+    .burger::before,
+    .burger::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .burger::before { top: -5px; }
+    .burger::after { top: 5px; }
+
+    .mobile-menu[open] .burger {
+      background: transparent;
+    }
+
+    .mobile-menu[open] .burger::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    .mobile-menu[open] .burger::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+
+    .mobile-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 0.2rem max(1rem, calc((100vw - 1080px) / 2)) 0.85rem;
+    }
+
+    .mobile-nav a {
+      display: flex;
+      align-items: center;
+      min-height: 3.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .folio a:focus-visible,
+    .folio button:focus-visible,
+    .folio summary:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    #main:focus {
+      outline: none;
+    }
+
+    .hero {
+      padding: 4.6rem 0 3.2rem;
+    }
+
+    .badge,
+    .limit {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .badge {
+      padding: 0.32rem 0.75rem 0.32rem 0.5rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+    }
+
+    .dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: #2c6b4c;
+      box-shadow: 0 0 0 4px #e5f0ea;
+      flex: none;
+    }
+
+    h1, h2, h3, .project-title, .edu-school, .bio, .connect-title {
+      text-wrap: balance;
+    }
+
+    h1 {
+      margin: 1.25rem 0 0;
+      max-width: 11em;
+      font-family: var(--serif);
+      font-weight: 560;
+      font-size: clamp(2.55rem, 6.5vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+
+    .lede, .bio, .note, .features, .work-card p, .project-copy {
+      text-wrap: pretty;
+    }
+
+    .lede {
+      max-width: 38rem;
+      margin: 1.2rem 0 0;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.75rem;
+    }
+
+    .intro-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.5rem;
+      margin-top: 3.4rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .place, .socials, .limit {
+      display: flex;
+      align-items: center;
+      margin: 0;
+    }
+
+    .place {
+      gap: 0.45rem;
+      color: var(--ink);
+    }
+
+    .socials {
+      gap: 0.6rem;
+      color: var(--line-strong);
+    }
+
+    .ico {
+      width: 1rem;
+      height: 1rem;
+      display: block;
+      flex: none;
+    }
+
+    .section {
+      padding: 4.6rem 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 5.25rem;
+    }
+
+    .section-kicker, .subhead, .edu-kicker, .contact-label, .tool-label {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-kicker span {
+      color: var(--green);
+    }
+
+    .featured {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 2.75rem;
+      align-items: center;
+      margin-top: 1.8rem;
+    }
+
+    .project-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 560;
+      font-size: clamp(2.2rem, 4vw, 3.35rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .project-copy {
+      margin: 0.9rem 0 0;
+      max-width: 40rem;
+      color: var(--muted);
+    }
+
+    .features {
+      list-style: none;
+      margin: 1.3rem 0 0;
+      padding: 0;
+    }
+
+    .features li {
+      position: relative;
+      padding: 0.62rem 0 0.62rem 1.15rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .features li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.05rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--green);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      list-style: none;
+      margin: 1.15rem 0 0;
+      padding: 0;
+    }
+
+    .tags li {
+      padding: 0.28rem 0.62rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      font-size: 0.8rem;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.35rem;
+    }
+
+    .browser {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .browser-chrome {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+      background: #f7f4ef;
+    }
+
+    .traffic {
+      display: flex;
+      gap: 5px;
+    }
+
+    .traffic i {
+      width: 8px;
+      height: 8px;
+      display: block;
+      border-radius: 50%;
+      background: #d9d1c6;
+    }
+
+    .url {
+      flex: 1;
+      text-align: center;
+      padding: 0.22rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.01em;
+    }
+
+    .mock {
+      padding: 0.95rem 1rem 1.05rem;
+    }
+
+    .mock-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .mock-bar strong {
+      font-family: var(--serif);
+      font-weight: 560;
+      letter-spacing: -0.02em;
+    }
+
+    .mock-bar span,
+    .mock-search,
+    .mock-chips span,
+    .mock-tabs span {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .mock-search {
+      margin-top: 0.7rem;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--field);
+    }
+
+    .mock-chips,
+    .mock-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.55rem;
+    }
+
+    .mock-chips span,
+    .mock-tabs span {
+      padding: 0.22rem 0.5rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--field);
+    }
+
+    .mock-tabs span.on {
+      background: var(--green);
+      border-color: var(--green);
+      color: #f6f3ec;
+    }
+
+    .mock-map {
+      position: relative;
+      height: 158px;
+      margin-top: 0.75rem;
+      border-radius: 10px;
+      background-color: #e7f0ea;
+      background-image:
+        linear-gradient(#d5e3da 1px, transparent 1px),
+        linear-gradient(90deg, #d5e3da 1px, transparent 1px);
+      background-size: 28px 28px;
+      overflow: hidden;
+    }
+
+    .mock-map::before {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 10%;
+      top: 58%;
+      height: 9px;
+      border-radius: 99px;
+      background: #d3e4d9;
+      transform: rotate(-8deg);
+    }
+
+    .pin {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 5px rgba(26, 71, 52, 0.16);
+    }
+
+    .pin.a { top: 40%; left: 36%; }
+    .pin.b { top: 50%; left: 47%; }
+    .pin.c { top: 34%; left: 54%; }
+
+    .browser figcaption {
+      margin: 0;
+      padding: 0.7rem 1rem 0.85rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .subhead {
+      margin: 3.4rem 0 1rem;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.7rem;
+      min-height: 100%;
+      padding: 1.25rem 1.25rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .work-card:hover {
+      border-color: var(--green);
+    }
+
+    .work-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 0.75rem;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.5rem 0.22rem 0.38rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .chip .ico { width: 0.85rem; height: 0.85rem; }
+    .chip-medical { background: #e5f0ea; color: #1a4734; }
+    .chip-legal { background: #f0e8df; color: #5c4636; }
+    .chip-business { background: #eef1e4; color: #3f4d30; }
+    .chip-hospitality { background: #f3ecdf; color: #6a5138; }
+    .chip-food { background: #f6ece3; color: #6e4632; }
+    .chip-retail { background: #e6eef0; color: #2f515a; }
+    .chip-manufacturing { background: #e8ebe6; color: #3a463c; }
+    .chip-logistics { background: #e4eee8; color: #234c3a; }
+
+    .work-card h3 {
+      margin: 0.15rem 0 0;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 560;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .work-card p {
+      margin: 0;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-go {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+      color: var(--green);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .card-go .ico {
+      transition: transform 160ms ease;
+    }
+
+    .work-card:hover .card-go .ico {
+      transform: translateX(3px);
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 1.7rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--line);
+    }
+
+    .tool-group {
+      padding: 1.25rem 1.15rem 1.1rem;
+      background: var(--paper);
+    }
+
+    .tool-group h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 560;
+      letter-spacing: -0.02em;
+    }
+
+    .tool-group ul {
+      list-style: none;
+      margin: 0.85rem 0 0;
+      padding: 0;
+    }
+
+    .tool-group li {
+      padding: 0.45rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.8fr);
+      gap: 1.5rem;
+      align-items: start;
+      margin-top: 1.6rem;
+    }
+
+    .bio {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    .note {
+      margin: 1.25rem 0 0;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--green);
+      color: var(--muted);
+    }
+
+    .edu-card {
+      padding: 1.3rem 1.25rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .edu-school {
+      margin: 0.75rem 0 0.35rem;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 560;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .edu-card p {
+      margin: 0.15rem 0;
+    }
+
+    .edu-meta {
+      color: var(--muted);
+    }
+
+    .edu-degree {
+      margin-top: 0.85rem;
+    }
+
+    .connect-title {
+      margin: 0.75rem 0 1.6rem;
+      max-width: 12em;
+      font-family: var(--serif);
+      font-weight: 560;
+      font-size: clamp(2.15rem, 4.6vw, 3.55rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .contact-list {
+      margin: 0;
+      font-style: normal;
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+      gap: 0.75rem 1rem;
+      align-items: center;
+      min-height: 4.4rem;
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-value {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-action {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .limit {
+      margin-top: 1.35rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 1.4rem 0 4.75rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.7rem 1.5rem;
+      align-items: center;
+    }
+
+    .footer-inner p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .footer-inner a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 980px) {
+      .tools { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .desktop-nav { display: none; }
+      .btn-talk { margin-left: auto; }
+      .mobile-menu { display: block; }
+      .featured,
+      .about-grid,
+      .work-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 2.8rem; }
+      .section { padding: 3.5rem 0; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(1080px, calc(100% - 2rem)); }
+      .actions { align-items: stretch; }
+      .actions .btn { flex: 1 1 12rem; }
+      .contact-row {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+        align-items: start;
+        padding: 1rem 0;
+      }
+      .contact-action { justify-content: flex-start; }
+      .tools { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(2.35rem, 11vw, 3.2rem); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .folio *,
+      .folio *::before,
+      .folio *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="folio" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-bar wrap">
+        <a class="wordmark" href="#top">malebo<span>.</span></a>
+        <nav class="desktop-nav" aria-label="Primary">
+          <a href="#featured">Work</a>
+          <a href="#skills">Skills</a>
+          <a href="#about">About</a>
+        </nav>
+        <a class="btn btn-solid btn-talk" href="#connect">Let's talk</a>
+        <details class="mobile-menu">
+          <summary class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+            <span class="burger" aria-hidden="true"></span>
+          </summary>
+          <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+            <a href="#featured">Work</a>
+            <a href="#skills">Skills</a>
+            <a href="#about">About</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero">
+        <div class="wrap">
+          <p class="badge"><span class="dot" aria-hidden="true"></span> Open to remote internships</p>
+          <h1>Building for the web. Creating for people.</h1>
+          <p class="lede">Front-End Developer & creator of FindMyRes. I turn real-world problems into thoughtful, usable websites.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#featured">Explore my work</a>
+            <a class="btn btn-line" href="mailto:maleboneomahlatsi@gmail.com">Get in touch</a>
+          </div>
+          <div class="intro-foot">
+            <p class="place">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              Johannesburg, South Africa
+            </p>
+            <p class="socials">
+              <a href="https://github.com/dev-Malebo" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.linkedin.com/in/malebo-mahlatsi-01b9392b6" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+              <span aria-hidden="true">·</span>
+              <a href="mailto:maleboneomahlatsi@gmail.com">Email</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="featured" aria-labelledby="work-title">
+        <div class="wrap">
+          <h2 class="section-kicker" id="work-title"><span>01</span> / Selected work</h2>
+          <div class="featured">
+            <div>
+              <h3 class="project-title">FindMyRes</h3>
+              <p class="project-copy">A multi-campus student accommodation platform connecting students with accredited residences in Mahikeng, Potchefstroom, and Vanderbijlpark.</p>
+              <ul class="features">
+                <li>Residence search & feature and distance filters</li>
+                <li>Interactive clustered maps & photo galleries</li>
+                <li>Verified student sign-in & reviews</li>
+                <li>Clean share links & social preview cards</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies">
+                <li>JavaScript</li>
+                <li>Leaflet.js</li>
+                <li>Firebase</li>
+                <li>Cloudinary</li>
+              </ul>
+              <div class="link-row">
+                <a class="btn btn-solid" href="https://findmyres.co.za" target="_blank" rel="noopener noreferrer">Live site<span class="sr-only"> (opens in a new tab)</span></a>
+                <a class="btn btn-line" href="https://github.com/dev-Malebo/NWU-MC-RESS" target="_blank" rel="noopener noreferrer">Repository<span class="sr-only"> (opens in a new tab)</span></a>
+              </div>
+            </div>
+            <figure class="browser">
+              <div class="browser-chrome" aria-hidden="true">
+                <span class="traffic"><i></i><i></i><i></i></span>
+                <span class="url">findmyres.co.za</span>
+              </div>
+              <div class="mock" aria-hidden="true">
+                <div class="mock-bar">
+                  <strong>FindMyRes</strong>
+                  <span>Mahikeng</span>
+                </div>
+                <div class="mock-search">Search residences</div>
+                <div class="mock-chips">
+                  <span>Distance</span>
+                  <span>Features</span>
+                </div>
+                <div class="mock-tabs">
+                  <span class="on">Map</span>
+                  <span>Gallery</span>
+                  <span>Reviews</span>
+                </div>
+                <div class="mock-map">
+                  <span class="pin a"></span>
+                  <span class="pin b"></span>
+                  <span class="pin c"></span>
+                </div>
+              </div>
+              <figcaption>Platform overview · illustration</figcaption>
+            </figure>
+          </div>
+
+          <p class="subhead">Client & freelance</p>
+          <div class="work-grid">
+            <a class="work-card" href="https://github.com/dev-Malebo/dr-twala-dentistry" target="_blank" rel="noopener noreferrer" aria-label="Dr. Twala Dentistry repository (opens in a new tab)">
+              <div class="work-top">
+                <span class="num">01</span>
+                <span class="chip chip-medical"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Medical</span>
+              </div>
+              <h3>Dr. Twala Dentistry</h3>
+              <p>A multi-location dental practice website with a mobile-first interface and appointment inquiry flow.</p>
+              <span class="card-go">Repository <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="work-card" href="https://github.com/dev-Malebo/Dr-V.M.M.-Makgoba" target="_blank" rel="noopener noreferrer" aria-label="Dr. V.M.M. Makgoba repository (opens in a new tab)">
+              <div class="work-top">
+                <span class="num">02</span>
+                <span class="chip chip-medical"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Medical</span>
+              </div>
+              <h3>Dr. V.M.M. Makgoba</h3>
+              <p>A patient-friendly practice website with services, opening hours, and direct contact information.</p>
+              <span class="card-go">Repository <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="work-card" href="https://github.com/dev-Malebo/Mokhetle-Attorneys-Inc" target="_blank" rel="noopener noreferrer" aria-label="Mokhetle Attorneys Inc repository (opens in a new tab)">
+              <div class="work-top">
+                <span class="num">03</span>
+                <span class="chip chip-legal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4V20.5H7zM14 3.5v4h4M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Legal</span>
+              </div>
+              <h3>Mokhetle Attorneys Inc</h3>
+              <p>A considered corporate presence with a clear overview of the firm’s legal practice areas.</p>
+              <span class="card-go">Repository <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="work-card" href="https://github.com/dev-Malebo/C-NAMI" target="_blank" rel="noopener noreferrer" aria-label="C-NAMI repository (opens in a new tab)">
+              <div class="work-top">
+                <span class="num">04</span>
+                <span class="chip chip-business"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M6 20V6h6v14M12 20V10h6v10M8.5 9h1.5M8.5 13h1.5M14.5 13h1.5M14.5 16.5h1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Business portal</span>
+              </div>
+              <h3>C-NAMI</h3>
+              <p>A multi-page business portal with application forms and CV submissions.</p>
+              <span class="card-go">Repository <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="work-card" href="https://github.com/dev-Malebo/Rabi-s-Guest-House" target="_blank" rel="noopener noreferrer" aria-label="Rabi’s Guest House repository (opens in a new tab)">
+              <div class="work-top">
+                <span class="num">05</span>
+                <span class="chip chip-hospitality"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.5 12 5l8 6.5M6.5 10.5V20h11v-9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Hospitality</span>
+              </div>
+              <h3>Rabi’s Guest House</h3>
+              <p>An accommodation showcase with room amenities and direct WhatsApp reservation links.</p>
+              <span class="card-go">Repository <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="work-card" href="https://github.com/dev-Malebo/Hunters-Nest" target="_blank" rel="noopener noreferrer" aria-label="Hunters Nest repository (opens in a new tab)">
+              <div class="work-top">
+                <span class="num">06</span>
+                <span class="chip chip-hospitality"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.5 12 5l8 6.5M6.5 10.5V20h11v-9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Hospitality</span>
+              </div>
+              <h3>Hunters Nest</h3>
+              <p>A lodge showcase bringing together photo galleries and local tourism information.</p>
+              <span class="card-go">Repository <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="work-card" href="https://github.com/dev-Malebo/Cappello" target="_blank" rel="noopener noreferrer" aria-label="Cappello repository (opens in a new tab)">
+              <div class="work-top">
+                <span class="num">07</span>
+                <span class="chip chip-food"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 8h9v4.5a4.5 4.5 0 0 1-9 0V8zM16 9.5h1.8a2.2 2.2 0 1 1 0 4.4H16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Food & dining</span>
+              </div>
+              <h3>Cappello</h3>
+              <p>A restaurant landing page with digital menu access and reservation information.</p>
+              <span class="card-go">Repository <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="work-card" href="https://github.com/dev-Malebo/twinkey-ihub" target="_blank" rel="noopener noreferrer" aria-label="Twinkey iHub repository (opens in a new tab)">
+              <div class="work-top">
+                <span class="num">08</span>
+                <span class="chip chip-retail"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 8h11l-1 12h-9l-1-12zM9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Retail</span>
+              </div>
+              <h3>Twinkey iHub</h3>
+              <p>An Apple retail catalog with clear product categories and customer inquiry channels.</p>
+              <span class="card-go">Repository <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="work-card" href="https://github.com/dev-Malebo/Asante-trailers" target="_blank" rel="noopener noreferrer" aria-label="Asante Trailers repository (opens in a new tab)">
+              <div class="work-top">
+                <span class="num">09</span>
+                <span class="chip chip-manufacturing"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5 12 4.5l8 4v8l-8 4-8-4v-8zM12 12.5v8M12 12.5 4 8.5M12 12.5l8-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Manufacturing</span>
+              </div>
+              <h3>Asante Trailers</h3>
+              <p>A trailer manufacturing catalog built around products and vehicle specifications.</p>
+              <span class="card-go">Repository <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="work-card" href="https://github.com/dev-Malebo/MT-transport" target="_blank" rel="noopener noreferrer" aria-label="MT Transport repository (opens in a new tab)">
+              <div class="work-top">
+                <span class="num">10</span>
+                <span class="chip chip-logistics"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16V8h11v8M14 12h4.2L21 16.2V16H14M7 16.2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM17.2 16.2a2 2 0 1 0 .01 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Logistics</span>
+              </div>
+              <h3>MT Transport</h3>
+              <p>A fleet logistics website with freight booking and service information.</p>
+              <span class="card-go">Repository <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="wrap">
+          <h2 class="section-kicker" id="skills-title"><span>02</span> / My toolkit</h2>
+          <div class="tools">
+            <div class="tool-group">
+              <h3>Core front-end</h3>
+              <ul>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript (ES6+)</li>
+                <li>Responsive design</li>
+              </ul>
+            </div>
+            <div class="tool-group">
+              <h3>Libraries & maps</h3>
+              <ul>
+                <li>Leaflet.js</li>
+                <li>OpenStreetMap</li>
+              </ul>
+            </div>
+            <div class="tool-group">
+              <h3>Cloud & services</h3>
+              <ul>
+                <li>Firebase Auth</li>
+                <li>Cloud Firestore</li>
+                <li>Cloudinary</li>
+                <li>REST APIs</li>
+              </ul>
+            </div>
+            <div class="tool-group">
+              <h3>Tools & hosting</h3>
+              <ul>
+                <li>Git</li>
+                <li>GitHub Pages</li>
+                <li>Custom DNS</li>
+                <li>SSL</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 class="section-kicker" id="about-title"><span>03</span> / A little about me</h2>
+          <div class="about-grid">
+            <div>
+              <p class="bio">Self-taught front-end developer based in Johannesburg, studying at North-West University in Mahikeng since 2025, building real websites independently for students and small businesses.</p>
+              <p class="note">Open to joining a remote engineering team as an intern to contribute, learn from experienced developers, and keep building things that matter.</p>
+            </div>
+            <aside class="edu-card">
+              <p class="edu-kicker">Education</p>
+              <p class="edu-school">North-West University</p>
+              <p class="edu-meta">Mahikeng Campus</p>
+              <p class="edu-meta">Started 2025</p>
+              <p class="edu-degree">BSc in Chemistry and Computer Science</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="connect" aria-labelledby="connect-title">
+        <div class="wrap">
+          <p class="section-kicker"><span>04</span> / Let’s connect</p>
+          <h2 class="connect-title" id="connect-title">Good work starts with a conversation.</h2>
+          <address class="contact-list">
+            <div class="contact-row">
+              <span class="contact-label">Email</span>
+              <a class="contact-value" href="mailto:maleboneomahlatsi@gmail.com">maleboneomahlatsi@gmail.com</a>
+              <div class="contact-action">
+                <button type="button" class="btn btn-line copy-btn" data-email="maleboneomahlatsi@gmail.com">
+                  <span class="copy-label">Copy email</span>
+                </button>
+                <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Phone</span>
+              <a class="contact-value" href="tel:+27683300028">068 330 0028</a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">GitHub</span>
+              <a class="contact-value" href="https://github.com/dev-Malebo" target="_blank" rel="noopener noreferrer">github.com/dev-Malebo<span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">LinkedIn</span>
+              <a class="contact-value" href="https://www.linkedin.com/in/malebo-mahlatsi-01b9392b6" target="_blank" rel="noopener noreferrer">linkedin.com/in/malebo-mahlatsi-01b9392b6<span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </address>
+          <p class="limit"><span class="dot" aria-hidden="true"></span> Remote internships only · Studying, not seeking full-time roles</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© 2026 Malebo Mahlatsi</p>
+        <p>Designed with intention. Built with care.</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var root = document.querySelector(".folio");
+      if (!root || root.getAttribute("data-bound") === "true") return;
+      root.setAttribute("data-bound", "true");
+
+      var menu = root.querySelector(".mobile-menu");
+      var summary = menu ? menu.querySelector("summary") : null;
+
+      function syncMenu() {
+        if (!menu || !summary) return;
+        var open = menu.open;
+        summary.setAttribute("aria-expanded", open ? "true" : "false");
+        summary.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+
+      if (menu && summary) {
+        syncMenu();
+        menu.addEventListener("toggle", syncMenu);
+        root.querySelectorAll('a[href^="#"]').forEach(function (link) {
+          link.addEventListener("click", function () {
+            menu.open = false;
+          });
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && menu.open) {
+            menu.open = false;
+            summary.focus();
+          }
+        });
+      }
+
+      var timer = 0;
+      root.querySelectorAll(".copy-btn").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var email = button.getAttribute("data-email") || "";
+          var label = button.querySelector(".copy-label");
+          var status = document.getElementById("copy-status");
+          function show(message) {
+            if (label) label.textContent = message;
+            button.classList.toggle("is-copied", message === "Email copied!");
+            if (status) status.textContent = message;
+            window.clearTimeout(timer);
+            timer = window.setTimeout(function () {
+              if (label) label.textContent = "Copy email";
+              button.classList.remove("is-copied");
+              if (status) status.textContent = "";
+            }, 2200);
+          }
+          function fallback() {
+            var area = document.createElement("textarea");
+            area.value = email;
+            area.setAttribute("readonly", "");
+            area.style.position = "fixed";
+            area.style.left = "-9999px";
+            document.body.appendChild(area);
+            area.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+            area.remove();
+            return ok;
+          }
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(function () {
+              show("Email copied!");
+            }).catch(function () {
+              show(fallback() ? "Email copied!" : "Copy the address instead.");
+            });
+          } else {
+            show(fallback() ? "Email copied!" : "Copy the address instead.");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
